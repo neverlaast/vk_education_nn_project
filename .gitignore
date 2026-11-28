@@ -1,0 +1,15 @@
+
+# local junk and large data
+.DS_Store
+.idea/
+__pycache__/
+*.pdf
+*.zip
+datasets/
+checkpoints/
+logs/
+*.pt
+*.pckl
+*.npy
+*.log
+.ipynb_checkpoints/
