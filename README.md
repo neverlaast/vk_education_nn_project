@@ -6,7 +6,7 @@
 
 | Студент | Папка | Чем занимался |
 |---|---|---|
-| Студент А | [Vyacheslav Varlygin](Vyacheslav Varlygin) |Подсказки признаков для дискриминативной сети: пиксельная разность (вариант A) и признаки замороженного ResNet-18 (вариант B), сравнение с весами авторов на трёх классах MVTec AD. Подробности: [Vyacheslav Varlygin/README.md](Vyacheslav Varlygin/README.md)  |
+| Студент А | [Vyacheslav Varlygin](Vyacheslav%20Varlygin) |Подсказки признаков для дискриминативной сети: пиксельная разность (вариант A) и признаки замороженного ResNet-18 (вариант B), сравнение с весами авторов на трёх классах MVTec AD. Подробности: [README](Vyacheslav%20Varlygin/README.md)  |
 | Студент Б | <!-- ссылка на папку --> | <!-- заполнить --> |
 | Студент В | <!-- ссылка на папку --> | <!-- заполнить --> |
 
@@ -14,7 +14,7 @@
 
 ## Что сделали авторы
 
-Статья: [DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (ICCV 2021)](https://openaccess.thecvf.com/content/ICCV2021/papers/Zavrtanik_DRAEM_-_A_Discriminatively_Trained_Reconstruction_Embedding_for_Surface_Anomaly_ICCV_2021_paper.pdf). Код и веса: [VitjanZ/DRAEM](https://github.com/VitjanZ/DRAEM).
+Статья: [DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (ICCV 2021)](https://arxiv.org/abs/2108.07610). Код: [VitjanZ/DRAEM](https://github.com/VitjanZ/DRAEM).
 
 Тезисы:
 - Задача: найти и локализовать поверхностные дефекты, обучаясь только на изображениях без дефектов.
@@ -22,8 +22,7 @@
 - Для обучения дефекты создаются синтетически: маска из шума Перлина, текстура из набора DTD, наложение на нормальное изображение с коэффициентом β из [0.1, 1.0].
 - Реконструктивная сеть учится восстанавливать исходное изображение без дефекта (L2 и SSIM Loss).
 - Дискриминативная сеть учится предсказывать маску дефекта (Focal Loss).
-- На тесте балл изображения берётся как максимум усреднённой карты аномалий.
-- Авторы проверяют метод на MVTec AD (15 классов).
+- Авторы проверяют метод на датасете MVTec AD (15 классов).
 
 Пример синтетических аномалий и качественных результатов из статьи:
 
@@ -45,7 +44,7 @@
 
 ## Метрики авторов
 
-Сводка по данным [статьи](https://arxiv.org/abs/2108.07610) и README авторов:
+Сводка по данным статьи и README авторов:
 
 | Источник | Image AUROC | Pixel AUROC | Pixel AP |
 |---|---|---|---|
