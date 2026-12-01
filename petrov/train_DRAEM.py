@@ -25,6 +25,23 @@ def get_lr(optimizer):
     for param_group in optimizer.param_groups:
         return param_group['lr']
 
+def save_training_checkpoint(path, epoch, model, model_seg, optimizer, scheduler):
+    checkpoint = {
+        "epoch": epoch,
+        "model": model.state_dict(),
+        "model_seg": model_seg.state_dict(),
+        "optimizer": optimizer.state_dict(),
+        "scheduler": scheduler.state_dict(),
+        "python_rng_state": random.getstate(),
+        "numpy_rng_state": np.random.get_state(),
+        "torch_rng_state": torch.get_rng_state(),
+        "cuda_rng_state_all": torch.cuda.get_rng_state_all()
+    }
+
+    temp_path = path + ".tmp"
+    torch.save(checkpoint, temp_path)
+    os.replace(temp_path, path)
+
 def weights_init(m):
     classname = m.__class__.__name__
     if classname.find('Conv') != -1:
@@ -45,6 +62,7 @@ def train_on_device(obj_names, args):
     for obj_name in obj_names:
         print(obj_name)
         run_name = 'DRAEM_test_'+str(args.lr)+'_'+str(args.epochs)+'_bs'+str(args.bs)+"_"+obj_name+'_'
+        resume_path = os.path.join(args.checkpoint_path, run_name + "_resume.pth")
 
         model = ReconstructiveSubNetwork(in_channels=3, out_channels=3)
         model.cuda()
@@ -90,7 +108,41 @@ def train_on_device(obj_names, args):
         with open(metrics_path, "w", newline="") as metrics_file:
             csv.writer(metrics_file).writerow(metric_columns)
 
-        pbar = tqdm(range(args.epochs), desc="Training")
+        start_epoch = 0
+        resume_found = args.resume and os.path.isfile(resume_path)
+
+        if resume_found:
+            try:
+                checkpoint = torch.load(resume_path, map_location="cpu", weights_only=False)
+            except TypeError:
+                checkpoint = torch.load(resume_path, map_location="cpu")
+
+            model.load_state_dict(checkpoint["model"])
+            model_seg.load_state_dict(checkpoint["model_seg"])
+            optimizer.load_state_dict(checkpoint["optimizer"])
+            scheduler.load_state_dict(checkpoint["scheduler"])
+
+            start_epoch = checkpoint["epoch"]
+
+            random.setstate(checkpoint["python_rng_state"])
+            np.random.set_state(checkpoint["numpy_rng_state"])
+            torch.set_rng_state(checkpoint["torch_rng_state"])
+            torch.cuda.set_rng_state_all(checkpoint["cuda_rng_state_all"])
+
+            print(f"\nПродолжаем обучение с эпохи {start_epoch + 1}")
+
+        else:
+            if args.resume:
+                print("\nЧекпоинт не найден. Начинаем обучение с нуля.")
+
+            with open(metrics_path, "w", newline="") as metrics_file:
+                csv.writer(metrics_file).writerow(metric_columns)
+
+            save_training_checkpoint(
+                resume_path, 0, model, model_seg, optimizer, scheduler
+            )
+
+        pbar = tqdm(range(start_epoch, args.epochs), desc="Training")
         for epoch in pbar:
 
             epoch_lr = get_lr(optimizer)
@@ -154,6 +206,8 @@ def train_on_device(obj_names, args):
                 optimizer.step()
 
             scheduler.step()
+            if (epoch + 1) % args.save_every == 0:
+                save_training_checkpoint(resume_path, epoch + 1, model, model_seg, optimizer, scheduler)
 
             epoch_seconds = time.time() - time_epoch_start
             loss_means = {
@@ -199,7 +253,8 @@ if __name__=="__main__":
     parser.add_argument('--anomaly_source_path', action='store', type=str, default="./datasets/dtd/images/")
     parser.add_argument('--checkpoint_path', action='store', type=str, default="./checkpoints/only_l2/")
     parser.add_argument('--log_path', action='store', type=str, default="./logs/only_l2/")
-    parser.add_argument('--save_every', type=int, default=100)
+    parser.add_argument('--save_every', type=int, default=10)
+    parser.add_argument('--resume', action='store_true', default=True)
     args = parser.parse_args()
 
     # ИСПОЛЬЗУЕМ:
@@ -207,11 +262,14 @@ if __name__=="__main__":
     # METAL NUT - ID=10
     # GRID      - ID=13
     obj_list = [
-        'toothbrush',
+        #'toothbrush',
         'metal_nut',
-        'grid'
+        #'grid'
     ]
 
-    with torch.cuda.device(args.gpu_id):
-        train_on_device(obj_list, args)
+    try:
+        with torch.cuda.device(args.gpu_id):
+            train_on_device(obj_list, args)
+    except KeyboardInterrupt:
+        print("Обучение прервано. Последняя завершённая эпоха сохранена.")
 
