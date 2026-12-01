@@ -10,7 +10,7 @@ from data_loader import MVTecDRAEMTrainDataset
 from torch.utils.data import DataLoader
 from torch import optim
 from model_unet import ReconstructiveSubNetwork, DiscriminativeSubNetwork
-from petrov.loss import FocalLoss, SSIM, TverskyLoss
+from petrov.loss import FocalLoss
 import os
 
 def set_seed(seed=42):
@@ -65,9 +65,7 @@ def train_on_device(obj_names, args):
         )
 
         loss_l2 = torch.nn.modules.loss.MSELoss()
-        loss_ssim = SSIM()
         loss_focal = FocalLoss()
-        loss_tversky = TverskyLoss()
 
         dataset = MVTecDRAEMTrainDataset(
             args.data_path + obj_name + "/train/good/",
@@ -84,22 +82,20 @@ def train_on_device(obj_names, args):
 
         metrics_path = os.path.join(args.log_path, run_name + "metrics.csv")
         metric_columns = [
-            "epoch", "learning_rate", "total_loss", "l2_loss", "ssim_loss",
-            "focal_loss", "tversky_loss", "segment_loss", "p_on", "p_off",
-            "target_area", "pred_area", "train_iou", "train_soft_tversky",
+            "epoch", "learning_rate", "total_loss", "l2_loss",
+            "focal_loss", "p_on", "p_off",
+            "target_area", "pred_area", "train_iou",
             "empty_mask_fraction", "epoch_seconds"
         ]
         with open(metrics_path, "w", newline="") as metrics_file:
             csv.writer(metrics_file).writerow(metric_columns)
 
-        n_iter = 0
         pbar = tqdm(range(args.epochs), desc="Training")
         for epoch in pbar:
 
             epoch_lr = get_lr(optimizer)
-            epoch_losses = {"l2": 0.0, "ssim": 0.0, "focal": 0.0, "tversky": 0.0}
+            epoch_losses = {"l2": 0.0, "focal": 0.0}
             epoch_samples = 0
-            epoch_tversky_samples = 0
             p_on_sum = 0.0
             p_on_count = 0
             p_off_sum = 0.0
@@ -109,8 +105,6 @@ def train_on_device(obj_names, args):
             intersection_total = 0
             union_total = 0
             total_pixels = 0
-            soft_tversky_sum = 0.0
-            soft_tversky_count = 0
             empty_mask_count = 0
 
             time_epoch_start = time.time()
@@ -143,74 +137,42 @@ def train_on_device(obj_names, args):
                     union_total += (pred | positive).sum().item()
                     total_pixels += y.numel()
 
-                    y_flat = y.flatten(1)
-                    p_flat = p.flatten(1)
-
-                    valid = y_flat.sum(dim=1) > 0
+                    valid = y.flatten(1).sum(dim=1) > 0
                     empty_mask_count += (~valid).sum().item()
 
-                    tp = (p_flat * y_flat).sum(dim=1)
-                    fp = (p_flat * (1 - y_flat)).sum(dim=1)
-                    fn = ((1 - p_flat) * y_flat).sum(dim=1)
-
-                    soft_tversky = (tp + 1e-6) / (tp + 0.7 * fp + 0.3 * fn + 1e-6)
-                    soft_tversky_sum += soft_tversky.sum().item()
-                    soft_tversky_count += y_flat.size(0)
-
                 l2_loss = loss_l2(gray_rec,gray_batch)
-                ssim_loss = loss_ssim(gray_rec, gray_batch)
-
                 focal_loss = loss_focal(out_mask_sm, anomaly_mask)
-                if args.tversky_weight > 0:
-                    anomaly_prob = out_mask_sm[:, 1:2, :, :]
-                    tversky_loss = loss_tversky(anomaly_prob, anomaly_mask)
-                    segment_loss = focal_loss + args.tversky_weight * tversky_loss
-                else:
-                    tversky_loss = None
-                    segment_loss = focal_loss
-
-                loss = l2_loss + ssim_loss + segment_loss
+                loss = l2_loss + focal_loss
 
                 batch_size = gray_batch.size(0)
                 epoch_samples += batch_size
                 epoch_losses["l2"] += l2_loss.item() * batch_size
-                epoch_losses["ssim"] += ssim_loss.item() * batch_size
                 epoch_losses["focal"] += focal_loss.item() * batch_size
-                if tversky_loss is not None:
-                    epoch_losses["tversky"] += tversky_loss.item() * batch_size
-                    epoch_tversky_samples += batch_size
 
                 optimizer.zero_grad()
                 loss.backward()
                 optimizer.step()
-
-                n_iter +=1
 
             scheduler.step()
 
             epoch_seconds = time.time() - time_epoch_start
             loss_means = {
                 key: value / max(epoch_samples, 1)
-                for key, value in epoch_losses.items() if key != "tversky"
+                for key, value in epoch_losses.items()
             }
-            tversky_mean = epoch_losses["tversky"] / max(epoch_tversky_samples, 1)
-            segment_mean = loss_means["focal"] + args.tversky_weight * tversky_mean
-            total_mean = loss_means["l2"] + loss_means["ssim"] + segment_mean
+            total_mean = loss_means["l2"] + loss_means["focal"]
             p_on = p_on_sum / p_on_count if p_on_count else ""
             p_off = p_off_sum / p_off_count if p_off_count else ""
             target_area = target_positive / total_pixels if total_pixels else ""
             pred_area = predicted_positive / total_pixels if total_pixels else ""
             train_iou = intersection_total / union_total if union_total else ""
-            train_soft_tversky = soft_tversky_sum / soft_tversky_count if soft_tversky_count else ""
             empty_mask_fraction = empty_mask_count / epoch_samples if epoch_samples else ""
-            tversky_value = tversky_mean if args.tversky_weight > 0 else ""
 
             with open(metrics_path, "a", newline="") as metrics_file:
                 csv.writer(metrics_file).writerow([
                     epoch + 1, epoch_lr, total_mean, loss_means["l2"],
-                    loss_means["ssim"], loss_means["focal"], tversky_value,
-                    segment_mean, p_on, p_off, target_area, pred_area,
-                    train_iou, train_soft_tversky, empty_mask_fraction, epoch_seconds
+                    loss_means["focal"], p_on, p_off, target_area, pred_area,
+                    train_iou, empty_mask_fraction, epoch_seconds
                 ])
 
             pbar.set_postfix({
@@ -229,18 +191,15 @@ if __name__=="__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument('--obj_id', action='store', type=int, default=-1)
     parser.add_argument('--bs', action='store', type=int, default=8)
     parser.add_argument('--lr', action='store', type=float, default=0.0001)
     parser.add_argument('--epochs', action='store', type=int, default=700)
-    parser.add_argument('--tversky_weight', type=float, default=0.05)
     parser.add_argument('--gpu_id', action='store', type=int, default=0)
     parser.add_argument('--data_path', action='store', type=str, default="./datasets/mvtec/")
     parser.add_argument('--anomaly_source_path', action='store', type=str, default="./datasets/dtd/images/")
-    parser.add_argument('--checkpoint_path', action='store', type=str, default="./checkpoints/tversky/")
-    parser.add_argument('--log_path', action='store', type=str, default="./logs/tversky/")
+    parser.add_argument('--checkpoint_path', action='store', type=str, default="./checkpoints/only_l2/")
+    parser.add_argument('--log_path', action='store', type=str, default="./logs/only_l2/")
     parser.add_argument('--save_every', type=int, default=100)
-    parser.add_argument('--visualize', action='store_true', default=True)
     args = parser.parse_args()
 
     # ИСПОЛЬЗУЕМ:
