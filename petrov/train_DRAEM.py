@@ -105,8 +105,6 @@ def train_on_device(obj_names, args):
             "target_area", "pred_area", "train_iou",
             "empty_mask_fraction", "epoch_seconds"
         ]
-        with open(metrics_path, "w", newline="") as metrics_file:
-            csv.writer(metrics_file).writerow(metric_columns)
 
         start_epoch = 0
         resume_found = args.resume and os.path.isfile(resume_path)

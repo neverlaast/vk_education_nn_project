@@ -197,7 +197,7 @@ class DiceLoss(nn.Module):
         return 1.0 - dice_score.mean()
 
 
-#
+# аналогично
 class TverskyLoss(nn.Module):
     def __init__(self, alpha=0.7, beta=0.3, smooth=1e-6):
         super(TverskyLoss, self).__init__()
@@ -208,6 +208,10 @@ class TverskyLoss(nn.Module):
     def forward(self, prediction, target):
         prediction = prediction.float().contiguous().view(prediction.size(0), -1)
         target = target.float().contiguous().view(target.size(0), -1)
+
+        valid_mask = target.sum(dim=1) > 0
+        if not valid_mask.any():
+            return prediction.sum() * 0.0
 
         tp = (prediction * target).sum(dim=1)
         fp = (prediction * (1 - target)).sum(dim=1)

@@ -160,9 +160,9 @@ if __name__ == "__main__":
     parser.add_argument('--data_path', action='store', type=str, default="./datasets/mvtec/",
                         required=False)
     parser.add_argument('--checkpoint_path', action='store', type=str,
-                        default="./checkpoints/original_weights", required=False)
+                        default="./checkpoints/only_ssim", required=False)
     parser.add_argument('--output_path', action='store', type=str,
-                        default="./outputs/original.txt", required=False)
+                        default="./outputs/only_ssim.txt", required=False)
 
     args = parser.parse_args()
 
