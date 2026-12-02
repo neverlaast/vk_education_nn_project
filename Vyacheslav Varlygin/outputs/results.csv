@@ -1,0 +1,13 @@
+model,category,image_auroc,image_ap,pixel_auroc,pixel_ap
+DRAEM_seg_large_ae_large_0.0001_800_bs8,toothbrush,0.9972,0.9989,0.9812,0.5334
+DRAEM_seg_large_ae_large_0.0001_800_bs8,metal_nut,0.9936,0.9987,0.9873,0.9140
+DRAEM_seg_large_ae_large_0.0001_800_bs8,grid,1.0000,1.0000,0.9956,0.5527
+DRAEM_seg_large_ae_large_0.0001_800_bs8,mean,0.9970,0.9992,0.9880,0.6667
+DRAEM_pixel_diff_0.0001_700_bs8_seed42,toothbrush,1.0000,1.0000,0.9643,0.3948
+DRAEM_pixel_diff_0.0001_700_bs8_seed42,metal_nut,0.9995,0.9999,0.9889,0.9212
+DRAEM_pixel_diff_0.0001_700_bs8_seed42,grid,1.0000,1.0000,0.9955,0.5760
+DRAEM_pixel_diff_0.0001_700_bs8_seed42,mean,0.9998,1.0000,0.9829,0.6307
+DRAEM_resnet18_0.0001_700_bs8_seed42,toothbrush,1.0000,1.0000,0.9943,0.7572
+DRAEM_resnet18_0.0001_700_bs8_seed42,metal_nut,0.9927,0.9983,0.9892,0.9246
+DRAEM_resnet18_0.0001_700_bs8_seed42,grid,1.0000,1.0000,0.9959,0.6391
+DRAEM_resnet18_0.0001_700_bs8_seed42,mean,0.9976,0.9994,0.9931,0.7736
