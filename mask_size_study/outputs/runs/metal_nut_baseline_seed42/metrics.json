@@ -1,0 +1,39 @@
+{
+  "category": "metal_nut",
+  "mode": "baseline",
+  "seed": 42,
+  "epoch": 120,
+  "evaluated": "2026-12-04T02:13:51+03:00",
+  "image_auroc": 0.9975562072336266,
+  "image_ap": 0.9994154766305171,
+  "pixel_auroc": 0.9883081522196306,
+  "pixel_ap": 0.9218955063616859,
+  "positive_pixels": 883129,
+  "pixels": 7536640,
+  "groups": {
+    "small": {
+      "pixel_auroc": 0.9956588828394188,
+      "pixel_ap": 0.8756105857619669,
+      "positive_pixels": 29578,
+      "pixels": 3473408,
+      "normal_images": 22,
+      "anomaly_images": 31
+    },
+    "medium": {
+      "pixel_auroc": 0.9900391748210331,
+      "pixel_ap": 0.8630479084218511,
+      "positive_pixels": 78751,
+      "pixels": 3473408,
+      "normal_images": 22,
+      "anomaly_images": 31
+    },
+    "large": {
+      "pixel_auroc": 0.9870065515326151,
+      "pixel_ap": 0.950024493652731,
+      "positive_pixels": 774800,
+      "pixels": 3473408,
+      "normal_images": 22,
+      "anomaly_images": 31
+    }
+  }
+}

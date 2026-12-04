@@ -1,0 +1,39 @@
+{
+  "category": "toothbrush",
+  "mode": "mixed",
+  "seed": 42,
+  "epoch": 120,
+  "evaluated": "2026-12-04T00:52:29+03:00",
+  "image_auroc": 1.0,
+  "image_ap": 0.9999999999999999,
+  "pixel_auroc": 0.9855005431499054,
+  "pixel_ap": 0.6451452062366166,
+  "positive_pixels": 42079,
+  "pixels": 2752512,
+  "groups": {
+    "small": {
+      "pixel_auroc": 0.9937916897129736,
+      "pixel_ap": 0.7350579105797573,
+      "positive_pixels": 2375,
+      "pixels": 1441792,
+      "normal_images": 12,
+      "anomaly_images": 10
+    },
+    "medium": {
+      "pixel_auroc": 0.9737435219464652,
+      "pixel_ap": 0.46503711296015343,
+      "positive_pixels": 7243,
+      "pixels": 1441792,
+      "normal_images": 12,
+      "anomaly_images": 10
+    },
+    "large": {
+      "pixel_auroc": 0.9885255985022515,
+      "pixel_ap": 0.6907187214179747,
+      "positive_pixels": 32461,
+      "pixels": 1441792,
+      "normal_images": 12,
+      "anomaly_images": 10
+    }
+  }
+}
