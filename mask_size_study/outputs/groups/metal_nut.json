@@ -1,0 +1,817 @@
+{
+  "category": "metal_nut",
+  "area_definition": "native positive pixels / native H*W",
+  "terciles": [
+    0.022925850340136056,
+    0.06690136054421766
+  ],
+  "mask_resize": "nearest",
+  "size": 256,
+  "images": [
+    {
+      "path": "test/bent/000.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.04698979591836735,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/001.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.01716938775510204,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/002.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.009720408163265306,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/003.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.01863673469387755,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/004.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.015683673469387756,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/005.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.022144897959183674,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/006.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.01389795918367347,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/007.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.007057142857142857,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/008.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.020087755102040816,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/009.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.0169734693877551,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/010.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.028857142857142856,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/011.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.01456530612244898,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/012.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.023979591836734693,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/013.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.024787755102040815,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/014.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.010659183673469387,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/015.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.035895918367346936,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/016.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.01699183673469388,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/017.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.018451020408163266,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/018.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.02426326530612245,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/019.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.028428571428571428,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/bent/020.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.019642857142857142,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/021.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.020077551020408164,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/022.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.013914285714285714,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/023.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.021416326530612245,
+      "size_group": "small"
+    },
+    {
+      "path": "test/bent/024.png",
+      "defect": "bent",
+      "anomaly": 1,
+      "native_area": 0.018728571428571428,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/000.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.004357142857142857,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/001.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.005655102040816326,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/002.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.01139795918367347,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/003.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.004830612244897959,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/004.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.004514285714285715,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/005.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.011448979591836734,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/006.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.007795918367346939,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/007.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.014010204081632654,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/008.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.04604693877551021,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/009.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.017722448979591836,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/010.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.03270408163265306,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/011.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.0449,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/012.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.06568979591836735,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/013.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.022977551020408164,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/014.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.012228571428571429,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/015.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.04761836734693878,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/016.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.025104081632653062,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/017.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.033218367346938775,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/018.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.018981632653061225,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/019.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.022822448979591837,
+      "size_group": "small"
+    },
+    {
+      "path": "test/color/020.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.03671428571428571,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/color/021.png",
+      "defect": "color",
+      "anomaly": 1,
+      "native_area": 0.028046938775510205,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/flip/000.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48438979591836734,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/001.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4871795918367347,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/002.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4823571428571429,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/003.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48670816326530614,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/004.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.47939591836734696,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/005.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48032857142857144,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/006.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4807,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/007.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48563061224489795,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/008.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4784673469387755,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/009.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4823795918367347,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/010.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4822918367346939,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/011.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4795081632653061,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/012.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.47902653061224487,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/013.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4790204081632653,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/014.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.47896326530612243,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/015.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4814122448979592,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/016.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4867204081632653,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/017.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48724693877551023,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/018.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.47999183673469387,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/019.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48299183673469387,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/020.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4820734693877551,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/021.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.4817265306122449,
+      "size_group": "large"
+    },
+    {
+      "path": "test/flip/022.png",
+      "defect": "flip",
+      "anomaly": 1,
+      "native_area": 0.48155714285714285,
+      "size_group": "large"
+    },
+    {
+      "path": "test/good/000.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/001.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/002.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/003.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/004.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/005.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/006.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/007.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/008.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/009.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/010.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/011.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/012.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/013.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/014.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/015.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/016.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/017.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/018.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/019.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/020.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/good/021.png",
+      "defect": "good",
+      "anomaly": 0,
+      "native_area": 0.0,
+      "size_group": "normal"
+    },
+    {
+      "path": "test/scratch/000.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.018983673469387754,
+      "size_group": "small"
+    },
+    {
+      "path": "test/scratch/001.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.0712,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/002.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.11706122448979592,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/003.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.04400816326530612,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/004.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.041324489795918365,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/005.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.029410204081632654,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/006.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.030026530612244896,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/007.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.055718367346938774,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/008.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.07055510204081633,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/009.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.08820816326530612,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/010.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.11913061224489796,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/011.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.05907755102040816,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/012.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.12301020408163266,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/013.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.04367142857142857,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/014.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.03725102040816326,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/015.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.032810204081632655,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/016.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.05536530612244898,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/017.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.04764081632653061,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/018.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.03958163265306122,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/019.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.05563673469387755,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/020.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.033987755102040815,
+      "size_group": "medium"
+    },
+    {
+      "path": "test/scratch/021.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.06932448979591836,
+      "size_group": "large"
+    },
+    {
+      "path": "test/scratch/022.png",
+      "defect": "scratch",
+      "anomaly": 1,
+      "native_area": 0.07371632653061225,
+      "size_group": "large"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "category": "grid",
+  "mode": "baseline",
+  "seed": 42,
+  "epoch": 120,
+  "evaluated": "2026-12-04T06:37:04+03:00",
+  "image_auroc": 0.9991645781119465,
+  "image_ap": 0.9996975196612223,
+  "pixel_auroc": 0.9940340432170709,
+  "pixel_ap": 0.7584299530549697,
+  "positive_pixels": 35280,
+  "pixels": 5111808,
+  "groups": {
+    "small": {
+      "pixel_auroc": 0.998072512861001,
+      "pixel_ap": 0.7166005664027756,
+      "positive_pixels": 4567,
+      "pixels": 2621440,
+      "normal_images": 21,
+      "anomaly_images": 19
+    },
+    "medium": {
+      "pixel_auroc": 0.9973688357593682,
+      "pixel_ap": 0.685381789878557,
+      "positive_pixels": 7585,
+      "pixels": 2621440,
+      "normal_images": 21,
+      "anomaly_images": 19
+    },
+    "large": {
+      "pixel_auroc": 0.9932621621956884,
+      "pixel_ap": 0.7918115285864928,
+      "positive_pixels": 23128,
+      "pixels": 2621440,
+      "normal_images": 21,
+      "anomaly_images": 19
+    }
+  }
+}
